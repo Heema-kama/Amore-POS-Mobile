@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "48029530537",
+    "project_id": "amore-pos-e29dd",
+    "storage_bucket": "amore-pos-e29dd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:48029530537:android:52de26f45b9e4086616cb8",
+        "android_client_info": {
+          "package_name": "com.example.kasir_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPrxCLhWTYDNupl-rKbHOJ3sFsl5MhLXU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

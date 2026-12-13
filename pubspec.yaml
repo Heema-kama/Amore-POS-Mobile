@@ -1,0 +1,48 @@
+name: kasir_app
+description: "Aplikasi POS Mie Ayam & Bakso Amore"
+publish_to: 'none'
+
+version: 1.0.1+2
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.4.4+2
+  path: ^1.9.1
+  provider: ^6.1.5+1
+  crypto: ^3.0.7
+  pdf: ^3.12.0
+  printing: ^5.14.3
+  excel: ^4.0.6
+  share_plus: ^13.3.1
+  path_provider: ^2.1.6
+  image_picker: ^1.2.4
+  firebase_core: ^5.1.0
+  cloud_firestore: ^7.1.0
+  firebase_auth: ^7.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/menu/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/logoikon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#3AD138"
+  adaptive_icon_foreground: "assets/images/logoikon.png"

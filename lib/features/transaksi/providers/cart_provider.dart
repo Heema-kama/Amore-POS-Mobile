@@ -15,7 +15,6 @@ class CartProvider extends ChangeNotifier {
 
   int qtyDari(MenuModel m) => _items[m.id]?.qty ?? 0;
 
-  // Mengembalikan false jika stok tidak cukup
   bool tambah(MenuModel m) {
     final id = m.id!;
     if (qtyDari(m) >= m.stokPorsi) return false;
@@ -29,7 +28,6 @@ class CartProvider extends ChangeNotifier {
     return true;
   }
 
-  // Jika qty tinggal 1 lalu dikurangi, item dihapus dari keranjang
   void kurang(MenuModel m) {
     final id = m.id!;
     final item = _items[id];

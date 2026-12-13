@@ -4,11 +4,6 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
-/// Menampilkan foto menu. Mendukung:
-/// - base64 / data URI ("data:image/...") dari Firestore
-/// - URL ("http...")
-/// - aset aplikasi ("assets/...")
-/// - file lokal di HP (data lama)
 class FotoMenu extends StatefulWidget {
   final String? path;
   final double ukuran;
@@ -20,8 +15,6 @@ class FotoMenu extends StatefulWidget {
 }
 
 class _FotoMenuState extends State<FotoMenu> {
-  // Hasil decode base64 disimpan di sini supaya tidak di-decode ulang
-  // setiap layar digambar ulang.
   Uint8List? _bytes;
 
   @override
@@ -66,7 +59,6 @@ class _FotoMenuState extends State<FotoMenu> {
     Widget isi;
 
     if (_bytes != null) {
-      // Foto base64 dari Firestore
       isi = Image.memory(
         _bytes!,
         width: u,
@@ -77,7 +69,6 @@ class _FotoMenuState extends State<FotoMenu> {
         errorBuilder: (_, __, ___) => _kosong(),
       );
     } else if (p != null && p.startsWith('data:')) {
-      // Base64 rusak, jangan dicoba sebagai path file
       isi = _kosong();
     } else if (p != null && p.startsWith('http')) {
       isi = Image.network(

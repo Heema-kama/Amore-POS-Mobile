@@ -43,11 +43,9 @@ class _PembayaranPageState extends State<PembayaranPage> {
 
       if (!mounted) return;
 
-      // Stok sudah berkurang, segarkan tampilan menu & stok
       context.read<MenuProvider>().muat();
       context.read<StokProvider>().muat();
 
-      // Ke struk, dan buang halaman checkout/pembayaran dari tumpukan
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (_) => StrukPage(transaksi: transaksi)),

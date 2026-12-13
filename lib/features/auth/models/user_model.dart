@@ -1,5 +1,5 @@
 class UserModel {
-  final int id;       // SEMENTARA: id akun di SQLite lokal (dipakai tabel transaksi, dll.)
+  final int id;       
   final String? uid;  // id akun di Firebase
   final String username; // diisi email
   final String? nama;

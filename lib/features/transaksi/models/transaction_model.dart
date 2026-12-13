@@ -11,7 +11,6 @@ class TransactionModel {
   final int kembalian;
   final List<TransactionItemModel> items;
 
-  // Nomor antrian harian (reset ke 1 tiap ganti hari). 0 = tidak ada (data lama).
   final int nomorAntrian;
 
   TransactionModel({

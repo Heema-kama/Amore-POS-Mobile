@@ -4,7 +4,7 @@ import '../models/category_model.dart';
 import '../models/menu_model.dart';
 
 class MenuRepository {
-  // Modal bahan disimpan terpisah dan hanya boleh dibaca staf
+  // Modal bahan disimpan terpisah
   static CollectionReference<Map<String, dynamic>> get _modal =>
       Fs.db.collection('modal_menu');
 
@@ -20,7 +20,7 @@ class MenuRepository {
     final kategori = await getKategori();
     final namaKategori = {for (final k in kategori) k.id: k.nama};
 
-    // Modal diambil dari koleksi terpisah, lalu digabung ke data menu
+    // Modal diambil dari koleksi
     final snapModal = await _modal.get();
     final modal = {
       for (final d in snapModal.docs)
@@ -67,7 +67,6 @@ class MenuRepository {
       'nama': m.nama,
       'harga_jual': m.hargaJual,
       'foto': m.foto,
-      // Menghapus field modal lama dari dokumen menu (jika masih ada)
       'harga_modal': FieldValue.delete(),
     });
     batch.set(_modal.doc('${m.id}'), {'harga_modal': m.hargaModal});
@@ -75,7 +74,6 @@ class MenuRepository {
     await batch.commit();
   }
 
-  // "Hapus" = disembunyikan, supaya laporan lama tetap utuh
   Future<void> hapus(int id) async {
     await Fs.menus.doc('$id').update({'is_active': 0});
   }

@@ -15,14 +15,12 @@ class PesananProvider extends ChangeNotifier {
   bool memuat = true;
   String? error;
 
-  // Dipanggil saat ada pesanan baru masuk (diatur oleh MainShell)
   void Function(PesananModel pesanan)? onPesananBaru;
 
   List<PesananModel> get masuk => _ambil(StatusPesanan.menunggu);
   List<PesananModel> get diproses => _ambil(StatusPesanan.diproses);
   List<PesananModel> get diterima => _ambil(StatusPesanan.diterima);
 
-  // Yang paling lama menunggu tampil paling atas
   List<PesananModel> _ambil(String status) {
     final hasil = _semua.where((p) => p.status == status).toList();
     hasil.sort((a, b) {
@@ -34,7 +32,6 @@ class PesananProvider extends ChangeNotifier {
     return hasil;
   }
 
-  // Mulai mendengarkan pesanan. Dipanggil setelah kasir login.
   void mulai() {
     if (_langganan != null) return;
     memuat = true;
@@ -45,8 +42,6 @@ class PesananProvider extends ChangeNotifier {
       (snap) {
         _semua = snap.docs.map(PesananModel.fromDoc).toList();
 
-        // Pesanan yang sudah ada saat aplikasi dibuka tidak dianggap "baru".
-        // Hanya yang datang setelah data pertama dari server.
         if (!snap.metadata.isFromCache) {
           if (_sudahDasar) {
             for (final c in snap.docChanges) {
@@ -71,7 +66,6 @@ class PesananProvider extends ChangeNotifier {
     );
   }
 
-  // Berhenti mendengarkan (saat logout)
   void berhenti() {
     _langganan?.cancel();
     _langganan = null;

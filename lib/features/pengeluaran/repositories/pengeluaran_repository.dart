@@ -16,7 +16,7 @@ class PengeluaranRepository {
     required String kategori,
     required String keterangan,
     required int jumlah,
-    required int userId, // tidak dipakai lagi, diganti uid Firebase
+    required int userId, 
   }) async {
     final id = await Fs.idBerikut('expenses');
     await Fs.pengeluaran.doc('$id').set({
@@ -38,7 +38,6 @@ class PengeluaranRepository {
 
     final hasil = snap.docs.map((d) {
       final data = Map<String, dynamic>.from(d.data());
-      // PengeluaranModel.fromMap membaca tanggal berupa teks
       data['tanggal'] =
           (data['tanggal'] as Timestamp).toDate().toIso8601String();
       return PengeluaranModel.fromMap(data);

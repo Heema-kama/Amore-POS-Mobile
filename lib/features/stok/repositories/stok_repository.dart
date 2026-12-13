@@ -2,11 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/firebase/firestore_helper.dart';
 
 class StokRepository {
-  // selisih positif = tambah, negatif = kurangi.
-  // Perubahan stok dan riwayatnya ditulis dalam satu transaction.
   Future<void> ubahStok({
     required int menuId,
-    required int userId, // tidak dipakai lagi, diganti uid Firebase
+    required int userId,
     required int selisih,
   }) async {
     if (selisih == 0) return;

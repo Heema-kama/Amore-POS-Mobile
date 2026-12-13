@@ -17,16 +17,13 @@ class PesananRepository {
   CollectionReference<Map<String, dynamic>> get _koleksi =>
       Fs.db.collection('pesanan');
 
-  // Modal bahan disimpan terpisah dan hanya boleh dibaca staf
   CollectionReference<Map<String, dynamic>> get _modal =>
       Fs.db.collection('modal_menu');
 
-  // Hanya pesanan yang masih aktif. Pesanan selesai tidak ikut dibaca.
   Stream<QuerySnapshot<Map<String, dynamic>>> dengarkanAktif() {
     return _koleksi.where('status', whereIn: StatusPesanan.aktif).snapshots();
   }
 
-  // Menjumlahkan qty per menu. Mode ketat menolak data yang tidak masuk akal.
   Map<String, int> _kumpulkan(dynamic items, {required bool ketat}) {
     final hasil = <String, int>{};
     for (final raw in (items as List?) ?? const []) {
@@ -42,15 +39,13 @@ class PesananRepository {
     return hasil;
   }
 
-  // TERIMA: cek stok, hitung ulang harga dari database, kurangi stok,
-  // beri nomor antrian, ubah status menjadi Diproses.
   Future<void> terima(String pesananId) {
     final ref = _koleksi.doc(pesananId);
     final hari = tanggalHariSql(DateTime.now()).replaceAll('-', '');
     final refAntrian = Fs.counter('antrian-$hari');
 
     return Fs.db.runTransaction<void>((tx) async {
-      // ===== 1. BACA =====
+      // 1. BACA
       final snap = await tx.get(ref);
       final data = snap.data();
       if (data == null) throw PesananException('Pesanan tidak ditemukan.');
@@ -70,7 +65,7 @@ class PesananRepository {
       }
       final snapAntrian = await tx.get(refAntrian);
 
-      // ===== 2. CEK dan HITUNG ULANG dari harga di database =====
+      // 2. CEK dan HITUNG ULANG dari harga
       var subtotal = 0;
       final itemBaru = <Map<String, dynamic>>[];
       final stokBaru = <String, int>{};
@@ -106,7 +101,7 @@ class PesananRepository {
       final total = (subtotal + subtotal * pajak / 100 + layanan).truncate();
       final nomor = ((snapAntrian.data()?['last'] as num?)?.toInt() ?? 0) + 1;
 
-      // ===== 3. TULIS =====
+      // 3. TULIS 
       tx.set(refAntrian, {'last': nomor});
       for (final e in stokBaru.entries) {
         tx.update(Fs.menus.doc(e.key), {'stok_porsi': e.value});
@@ -124,7 +119,6 @@ class PesananRepository {
     });
   }
 
-  // Ubah status biasa (tanpa mengubah stok)
   Future<void> _ubahStatus(
     String id, {
     required String dari,
@@ -155,7 +149,6 @@ class PesananRepository {
       ke: StatusPesanan.diterima,
       kolomWaktu: 'waktu_diterima');
 
-  // BATALKAN: pesanan yang sudah diproses dibatalkan, stok dikembalikan.
   Future<void> batalkan(String id) {
     final ref = _koleksi.doc(id);
 
@@ -187,8 +180,6 @@ class PesananRepository {
     });
   }
 
-  // BAYAR: pesanan yang sudah Diterima dibayar tunai, lalu dicatat sebagai
-  // transaksi. Stok TIDAK dikurangi lagi karena sudah dikurangi saat diterima.
   Future<TransactionModel> bayar({
     required String pesananId,
     required int uangDiterima,
@@ -200,7 +191,7 @@ class PesananRepository {
     final refCounterHari = Fs.counter('trx-$tanggalRingkas');
 
     return Fs.db.runTransaction<TransactionModel>((tx) async {
-      // ===== 1. BACA =====
+      // 1. BACA
       final snap = await tx.get(ref);
       final data = snap.data();
       if (data == null || data['status'] != StatusPesanan.diterima) {
@@ -229,13 +220,13 @@ class PesananRepository {
       final snapId = await tx.get(refCounterId);
       final snapHari = await tx.get(refCounterHari);
 
-      // ===== 2. Tentukan id dan kode transaksi =====
+      // 2. Tentukan id dan kode transaksi
       final id = ((snapId.data()?['last'] as num?)?.toInt() ?? 0) + 1;
       final urut = ((snapHari.data()?['last'] as num?)?.toInt() ?? 0) + 1;
       final kode = 'TRX-$tanggalRingkas-${urut.toString().padLeft(3, '0')}';
       final kembalian = uangDiterima - total;
 
-      // ===== 3. TULIS =====
+      // 3. TULIS
       tx.set(refCounterId, {'last': id});
       tx.set(refCounterHari, {'last': urut});
 

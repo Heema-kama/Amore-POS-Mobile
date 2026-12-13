@@ -44,7 +44,6 @@ class StokPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Kelola Stok')),
       body: Column(
         children: [
-          // Filter status (sekaligus ringkasan jumlah)
           SizedBox(
             height: 44,
             child: ListView(

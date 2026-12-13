@@ -18,7 +18,6 @@ class _PengeluaranPageState extends State<PengeluaranPage> {
   @override
   void initState() {
     super.initState();
-    // Selalu tampilkan data terbaru saat halaman dibuka
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<PengeluaranProvider>().muat();
     });

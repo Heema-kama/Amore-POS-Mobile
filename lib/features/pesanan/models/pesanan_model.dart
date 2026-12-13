@@ -1,7 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-// Semua tulisan status ada di sini. Kalau website memakai tulisan lain,
-// cukup ubah di satu tempat ini.
 class StatusPesanan {
   static const menunggu = 'Menunggu Konfirmasi';
   static const diproses = 'Diproses';
@@ -10,7 +8,6 @@ class StatusPesanan {
   static const ditolak = 'Ditolak';
   static const dibatalkan = 'Dibatalkan';
 
-  // Status yang masih perlu ditangani kasir
   static const aktif = [menunggu, diproses, diterima];
 }
 
@@ -49,7 +46,7 @@ class PesananModel {
   final double pajak; // persen
   final int biayaLayanan;
   final int total;
-  final int? totalWeb; // total kiriman website, diisi saat pesanan diterima
+  final int? totalWeb;
 
   PesananModel({
     required this.id,

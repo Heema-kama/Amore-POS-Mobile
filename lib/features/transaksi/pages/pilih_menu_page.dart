@@ -84,7 +84,7 @@ class _PilihMenuPageState extends State<PilihMenuPage> {
         ],
       ),
 
-      // Bar bawah: ringkasan keranjang
+      // Bar bawah ringkasan keranjang
       bottomNavigationBar: SafeArea(
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),

@@ -1,6 +1,5 @@
 import '../../menu/models/menu_model.dart';
 
-// Satu baris di keranjang (belum disimpan ke database)
 class CartItem {
   final MenuModel menu;
   int qty;

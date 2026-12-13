@@ -14,29 +14,26 @@ class StokTidakCukup implements Exception {
 }
 
 class TransaksiRepository {
-  /// [nomorAntrianPesanan]: isi dengan `nomor_antrian` dari pesanan web jika yang
-  /// dibayar adalah pesanan dari pembeli, supaya nomornya tidak dobel.
-  /// Jika null (pesanan langsung di kasir), nomor baru diambil otomatis.
+  /// [nomorAntrianPesanan]: `nomor_antrian` 
   Future<TransactionModel> simpan({
-    required int userId, // tidak dipakai lagi, diganti uid Firebase
+    required int userId,
     required List<CartItem> items,
     required int uangDiterima,
     int? nomorAntrianPesanan,
   }) async {
-    final sekarang = DateTime.now(); // memakai jam HP, pastikan zona WIB
+    final sekarang = DateTime.now(); 
     final total = items.fold<int>(0, (s, i) => s + i.subtotal);
     final kembalian = uangDiterima - total;
 
-    final hari = tanggalHariSql(sekarang); // 2026-11-23
-    final tanggalRingkas = hari.replaceAll('-', ''); // 20261123
+    final hari = tanggalHariSql(sekarang); 
+    final tanggalRingkas = hari.replaceAll('-', ''); 
 
     final refCounterId = Fs.counter('transactions');
     final refCounterHari = Fs.counter('trx-$tanggalRingkas');
-    // Satu dokumen per hari. Hari baru = dokumen baru = nomor mulai dari 1.
     final refAntrian = Fs.counter('antrian-$tanggalRingkas');
 
     return Fs.db.runTransaction<TransactionModel>((tx) async {
-      // ===== 1. BACA semua yang dibutuhkan =====
+      // 1. BACA semua yang dibutuhkan
       final snapMenu = <int, DocumentSnapshot<Map<String, dynamic>>>{};
       for (final item in items) {
         final id = item.menu.id!;
@@ -46,7 +43,7 @@ class TransaksiRepository {
       final snapHari = await tx.get(refCounterHari);
       final snapAntrian = await tx.get(refAntrian);
 
-      // ===== 2. CEK stok terbaru dari server =====
+      // 2. CEK stok terbaru dari server
       final stokSekarang = <int, int>{};
       for (final item in items) {
         final id = item.menu.id!;
@@ -58,7 +55,7 @@ class TransaksiRepository {
         stokSekarang[id] = stok;
       }
 
-      // ===== 3. Tentukan id, kode, dan nomor antrian =====
+      // 3. Tentukan id, kode, dan nomor antrian
       final id = ((snapId.data()?['last'] as int?) ?? 0) + 1;
       final urut = ((snapHari.data()?['last'] as int?) ?? 0) + 1;
       final kode = 'TRX-$tanggalRingkas-${urut.toString().padLeft(3, '0')}';
@@ -68,7 +65,7 @@ class TransaksiRepository {
           ? ((snapAntrian.data()?['last'] as int?) ?? 0) + 1
           : nomorAntrianPesanan;
 
-      // ===== 4. TULIS =====
+      // 4. TULIS
       tx.set(refCounterId, {'last': id});
       tx.set(refCounterHari, {'last': urut});
       if (ambilNomorBaru) {

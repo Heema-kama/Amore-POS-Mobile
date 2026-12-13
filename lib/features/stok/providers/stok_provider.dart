@@ -12,8 +12,8 @@ class StokProvider extends ChangeNotifier {
   List<MenuModel> _semua = [];
   List<CategoryModel> kategori = [];
 
-  int? kategoriDipilih;      // null = semua kategori
-  StatusStok? statusDipilih; // null = semua status
+  int? kategoriDipilih;      
+  StatusStok? statusDipilih; 
   String kataKunci = '';
   bool isLoading = false;
 
@@ -59,7 +59,6 @@ class StokProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // selisih positif = tambah stok, negatif = kurangi stok
   Future<void> ubahStok({
     required MenuModel menu,
     required int selisih,

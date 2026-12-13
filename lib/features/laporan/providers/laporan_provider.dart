@@ -47,7 +47,7 @@ class LaporanProvider extends ChangeNotifier {
     };
   }
 
-  // Tombol cepat: langsung menampilkan laporan
+  // Tombol yang langsung menampilkan laporan
   Future<void> pilihPreset(PresetLaporan p) {
     preset = p;
     _hitungRentang(p);

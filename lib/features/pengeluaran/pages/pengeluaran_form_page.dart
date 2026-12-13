@@ -54,7 +54,7 @@ class _PengeluaranFormPageState extends State<PengeluaranFormPage> {
 
     setState(() => _menyimpan = true);
 
-    // Tanggal pilihan + jam saat ini, supaya urutan di daftar tetap benar
+    // Tanggal pilihan + jam saat ini
     final n = DateTime.now();
     final waktu = DateTime(
         _tanggal.year, _tanggal.month, _tanggal.day, n.hour, n.minute, n.second);

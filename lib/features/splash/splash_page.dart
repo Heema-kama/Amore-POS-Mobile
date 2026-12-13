@@ -24,7 +24,6 @@ class _SplashPageState extends State<SplashPage>
     super.initState();
         _sesi = context.read<AuthProvider>().pulihkanSesi();
 
-    // Satu animasi 2,8 detik: logo muncul di awal, bar loading terus berjalan
     _ctrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2800),
@@ -41,7 +40,6 @@ class _SplashPageState extends State<SplashPage>
       ),
     );
 
-       // Selesai -> masuk otomatis jika sudah pernah login, kalau belum ke Login
     _ctrl.addStatusListener((status) async {
       if (status == AnimationStatus.completed) {
         final sudahLogin = await _sesi;

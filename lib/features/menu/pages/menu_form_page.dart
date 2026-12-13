@@ -9,10 +9,9 @@ import '../models/menu_model.dart';
 import '../providers/menu_provider.dart';
 import '../widgets/foto_menu.dart';
 
-// Target untung (persen dari harga jual). Ubah angka ini jika targetnya berbeda.
+// Target untung (persen dari harga jual).
 const _targetMargin = 30;
 
-// Saran harga dibulatkan ke atas ke kelipatan ini (rupiah)
 const _pembulatan = 500;
 
 class MenuFormPage extends StatefulWidget {
@@ -36,7 +35,6 @@ class _MenuFormPageState extends State<MenuFormPage> {
   int get _harga => int.tryParse(_hargaCtrl.text) ?? 0;
   int get _modal => int.tryParse(_modalCtrl.text) ?? 0;
 
-  // Harga jual yang disarankan agar untung sesuai target
   int get _hargaSaran =>
       ((_modal * 100 / (100 - _targetMargin)) / _pembulatan).ceil() *
       _pembulatan;
@@ -252,7 +250,7 @@ class _MenuFormPageState extends State<MenuFormPage> {
             ),
             const SizedBox(height: 24),
 
-            // LANGKAH 2: harga jual (aktif setelah modal diisi)
+            // LANGKAH 2: harga jual 
             _judulLangkah('2', 'Harga Jual (Rp) *'),
             const SizedBox(height: 4),
             Text(
@@ -276,7 +274,7 @@ class _MenuFormPageState extends State<MenuFormPage> {
                   : null,
             ),
 
-            // Tombol saran harga
+            // Tombol harga
             if (_modal > 0) ...[
               const SizedBox(height: 10),
               SizedBox(
@@ -351,12 +349,10 @@ class _MenuFormPageState extends State<MenuFormPage> {
     );
   }
 
-  // Kotak penjelasan untung: hijau = sesuai target, oranye = kurang, merah = rugi
   Widget _kotakUntung() {
     // Modal belum diisi: tidak ada yang ditampilkan
     if (_modal <= 0) return const SizedBox.shrink();
 
-    // Modal sudah ada, harga belum: beri saran
     if (_harga <= 0) {
       return _kotak(
         warna: const Color(0xFFF3F4F6),
@@ -381,7 +377,6 @@ class _MenuFormPageState extends State<MenuFormPage> {
       );
     }
 
-    // Dibandingkan memakai bilangan bulat supaya tidak terkena pembulatan
     final sesuai = untung * 100 >= _harga * _targetMargin;
 
     if (sesuai) {

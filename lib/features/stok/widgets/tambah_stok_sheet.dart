@@ -5,8 +5,7 @@ import '../../menu/models/menu_model.dart';
 import '../../menu/widgets/foto_menu.dart';
 import '../models/status_stok.dart';
 
-// Mengembalikan selisih stok (positif = bertambah, negatif = berkurang).
-// null = dibatalkan.
+
 Future<int?> tampilkanAturStok(BuildContext context, MenuModel menu) {
   return showModalBottomSheet<int>(
     context: context,
@@ -71,7 +70,6 @@ class _AturStokSheetState extends State<_AturStokSheet> {
     }
 
     return Padding(
-      // Supaya popup naik saat keyboard muncul
       padding: EdgeInsets.fromLTRB(
           24, 24, 24, 24 + MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
@@ -135,7 +133,6 @@ class _AturStokSheetState extends State<_AturStokSheet> {
               children: [
                 IconButton.filledTonal(
                   iconSize: 28,
-                  // Mati di 0, jadi stok tidak bisa minus
                   onPressed: _baru > 0 ? () => _set(_baru - 1) : null,
                   icon: const Icon(Icons.remove),
                 ),
@@ -170,7 +167,6 @@ class _AturStokSheetState extends State<_AturStokSheet> {
             ),
             const SizedBox(height: 8),
 
-            // Pilihan cepat
             Wrap(
               alignment: WrapAlignment.center,
               spacing: 8,

@@ -48,7 +48,6 @@ Aplikasi kasir mobile untuk **Mie Ayam & Bakso Amore**. Aplikasi ini mendukung p
 | Berbagi file | `share_plus` |
 | Gambar menu | `image_picker` |
 
-> Catatan: kode masih memiliki modul SQLite lama, tetapi alur data utama yang aktif menggunakan Cloud Firestore.
 
 ## Persyaratan
 
@@ -211,16 +210,3 @@ File APK akan tersedia di `build/app/outputs/flutter-apk/app-release.apk`.
 ```bash
 flutter build appbundle --release
 ```
-
-File App Bundle akan tersedia di `build/app/outputs/bundle/release/app-release.aab`.
-
-Untuk distribusi produksi, buat application ID, keystore, dan konfigurasi signing release yang khusus untuk project Anda.
-
-## Kontribusi
-
-Kontribusi dipersilakan. Sebelum mengirim perubahan:
-
-1. Buat branch baru untuk fitur atau perbaikan.
-2. Jalankan `flutter analyze` dan `flutter test`.
-3. Pastikan kredensial Firebase, service account, dan data pribadi tidak masuk ke commit.
-4. Buat commit yang jelas dan kirim pull request.
